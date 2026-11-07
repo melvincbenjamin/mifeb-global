@@ -1,0 +1,25 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root { font-synthesis: none; text-rendering: optimizeLegibility; }
+html { scroll-behavior: smooth; }
+body { margin: 0; font-family: "DM Sans", sans-serif; }
+button, input, textarea, select { font: inherit; }
+.nav-link { color: #58665f; font-size: 13px; font-weight: 700; text-transform: capitalize; transition: color .2s; }
+.nav-link:hover { color: #10251f; }
+.hero-grid {
+  background-image: linear-gradient(rgba(255,255,255,.055) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.055) 1px, transparent 1px);
+  background-size: 62px 62px;
+  mask-image: linear-gradient(to right, black, transparent 85%);
+}
+.eyebrow { color: #829b3f; font-size: 10px; font-weight: 800; letter-spacing: .22em; }
+.section-title { max-width: 700px; font-family: "Manrope", sans-serif; font-size: clamp(2.35rem, 5vw, 3.65rem); font-weight: 800; line-height: 1.1; letter-spacing: -.065em; }
+.field-label { display: block; color: #35443d; font-size: 12px; font-weight: 800; }
+.field-input { display: block; width: 100%; margin-top: 9px; border: 1px solid #e1e5dc; border-radius: 12px; background: #fbfcf9; padding: 13px 14px; color: #18231f; outline: none; font-size: 13px; font-weight: 500; transition: border .2s, box-shadow .2s; }
+.field-input:focus { border-color: #829b3f; box-shadow: 0 0 0 3px rgba(130,155,63,.13); }
+.field-input::placeholder { color: #a0aaa4; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+}
