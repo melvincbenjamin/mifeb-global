@@ -20,9 +20,11 @@ import {
   Mail,
   Phone,
   MapPin,
-  Send
+  Send,
+  MessageCircle
 } from "lucide-react";
 import "./styles.css";
+import kevin from "/images/kevin.jpg";
 
 const logo = "/images/logo.png";
 const logo2 = "/images/logo2.png";
@@ -143,9 +145,19 @@ function App() {
 
   const goTo = (id) => {
     setMobileOpen(false);
-    document.getElementById(id)?.scrollIntoView({
-      behavior: "smooth"
-    });
+    const element = document.getElementById(id);
+
+    if (element) {
+      const headerOffset = 100;
+      const elementPosition = element.getBoundingClientRect().top;
+      const offsetPosition =
+        elementPosition + window.pageYOffset - headerOffset;
+
+      window.scrollTo({
+        top: offsetPosition,
+        behavior: "smooth",
+      });
+    }
   };
 
   const submitEnquiry = (event) => {
@@ -169,7 +181,7 @@ function App() {
   };
 
   return (
-    <div className="min-h-screen bg-cream text-ink">
+    <div className="min-h-screen bg-cream pt-[88px] text-ink">
 
       {/* Top announcement bar */}
       <div className="bg-forest text-white/80 text-xs">
@@ -186,7 +198,7 @@ function App() {
       </div>
 
       {/* Header and navigation */}
-      <header className="sticky top-0 z-50 border-b border-black/5 bg-cream/95 backdrop-blur-xl">
+      <header className="fixed inset-x-0 top-0 z-[100] w-full border-b border-black/5 bg-cream/95 shadow-sm backdrop-blur-xl">
         <nav className="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 sm:px-8">
 
           <button
@@ -195,7 +207,7 @@ function App() {
             aria-label="MIFEB GLOBAL home"
           >
             <img
-              src={logo}
+              src={logo2}
               alt="MIFEB GLOBAL Logo"
               className="h-12 w-12 object-contain"
             />
@@ -241,7 +253,7 @@ function App() {
         </nav>
 
         {mobileOpen && (
-          <div className="border-t border-black/5 bg-cream px-5 py-4 md:hidden">
+          <div className="max-h-[calc(100vh-88px)] overflow-y-auto border-t border-black/5 bg-cream px-5 py-4 shadow-lg md:hidden">
             {["home", "about", "offerings", "process", "faq", "contact"].map(
               (item) => (
                 <button
@@ -326,59 +338,39 @@ function App() {
   </div>
 </div>
 
-            {/* Hero visual */}
+            {/* Hero image */}
             <div className="relative mx-auto w-full max-w-[31rem]">
-              <div className="hero-photo relative overflow-hidden rounded-[2rem] border border-white/10 bg-navy-light p-3 shadow-2xl">
+              <div className="relative min-h-[420px] overflow-hidden rounded-[2rem] border border-white/10 bg-navy-light shadow-2xl sm:min-h-[500px]">
+                <img
+                  src={kevin}
+                  alt="MIFEB GLOBAL professionals collaborating on business and construction projects"
+                  className="absolute inset-0 h-full w-full object-cover object-center"
+                  loading="eager"
+                />
 
-                <div className="relative min-h-[420px] overflow-hidden rounded-[1.45rem] bg-gradient-to-br from-gold via-navy-light to-navy-dark">
+                <div className="absolute inset-0 bg-gradient-to-t from-forest/95 via-forest/20 to-transparent" />
+                <div className="absolute inset-0 rounded-[2rem] ring-1 ring-inset ring-white/10" />
 
-                  <div
-                    className="absolute inset-0 opacity-25"
-                    style={{
-                      backgroundImage:
-                        "linear-gradient(135deg, transparent 45%, rgba(255,255,255,.3) 45.2%, transparent 45.8%),linear-gradient(45deg, transparent 45%, rgba(255,255,255,.2) 45.2%, transparent 45.8%)",
-                      backgroundSize: "42px 42px"
-                    }}
-                  ></div>
-
-                  <div className="absolute -right-8 top-8 h-64 w-64 rounded-full border border-white/20"></div>
-                  <div className="absolute right-8 top-16 h-48 w-48 rounded-full border border-white/20"></div>
-
-                  <div className="absolute bottom-0 left-0 right-0 h-[68%] bg-gradient-to-t from-forest/90 via-forest/20 to-transparent"></div>
-
-                  <div className="absolute bottom-8 left-8 right-8">
-                    <p className="text-xs font-bold uppercase tracking-[.25em] text-lime">
-                      The MIFEB approach
-                    </p>
-
-                    <p className="mt-3 max-w-sm font-display text-3xl font-bold leading-tight tracking-[-.04em]">
-                      Knowledge that creates momentum.
-                    </p>
-
-                    <p className="mt-3 max-w-xs text-sm leading-6 text-white/70">
-                      Develop the skills. Strengthen the team. Deliver the
-                      project.
-                    </p>
-                  </div>
-
-                  <div className="absolute left-8 top-8 rounded-2xl border border-white/20 bg-white/10 p-4 backdrop-blur-md">
-                    <Compass className="h-7 w-7 text-lime" />
-                  </div>
+                <div className="absolute bottom-0 left-0 right-0 p-7 sm:p-9">
+                  <p className="text-xs font-bold uppercase tracking-[.25em] text-lime">
+                    The MIFEB approach
+                  </p>
+                  <p className="mt-3 max-w-sm font-display text-3xl font-bold leading-tight tracking-[-.04em] text-white sm:text-4xl">
+                    Knowledge that creates momentum.
+                  </p>
+                  <p className="mt-3 max-w-xs text-sm leading-6 text-white/80">
+                    Develop the skills. Strengthen the team. Deliver the project.
+                  </p>
                 </div>
               </div>
 
-              <div className="absolute -bottom-6 -left-5 rounded-2xl bg-white p-5 text-forest shadow-soft sm:-left-10">
+              <div className="absolute -bottom-5 -left-3 rounded-2xl bg-white px-5 py-4 text-forest shadow-soft sm:-left-6">
                 <p className="text-[10px] font-extrabold uppercase tracking-[.2em] text-muted">
                   One clear direction
                 </p>
-
-                <p className="mt-1 font-display text-xl font-extrabold">
+                <p className="mt-1 font-display text-lg font-extrabold">
                   Growth with purpose.
                 </p>
-              </div>
-
-              <div className="absolute -right-3 top-12 hidden rounded-2xl bg-lime p-4 text-forest shadow-soft sm:block">
-                <Target className="h-6 w-6" />
               </div>
             </div>
           </div>
@@ -1073,6 +1065,18 @@ function App() {
           <span>Empowering Creative Leaders</span>
         </div>
       </footer>
+
+      {/* Floating WhatsApp contact button */}
+      <a
+        href="https://wa.me/2348121771002?text=Hello%20MIFEB%20GLOBAL%2C%20I%20would%20like%20to%20make%20an%20enquiry."
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Connect with MIFEB GLOBAL on WhatsApp"
+        className="fixed bottom-5 right-5 z-[110] inline-flex items-center gap-2 rounded-full bg-[#25D366] px-4 py-3 text-sm font-extrabold text-white shadow-xl transition hover:-translate-y-1 hover:bg-[#1fbd5b] focus:outline-none focus:ring-4 focus:ring-[#25D366]/30 sm:bottom-7 sm:right-7 sm:px-5 sm:py-4"
+      >
+        <MessageCircle className="h-5 w-5 shrink-0" aria-hidden="true" />
+        <span>Connect with us</span>
+      </a>
     </div>
   );
 }
