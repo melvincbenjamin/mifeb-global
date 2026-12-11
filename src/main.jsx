@@ -21,13 +21,73 @@ import {
   Phone,
   MapPin,
   Send,
-  MessageCircle
+  MessageCircle,
+  Facebook,
+  Linkedin,
+  Instagram,
+  Youtube
 } from "lucide-react";
 import "./styles.css";
-import kevin from "/images/kevin.jpg";
 
 const logo = "/images/logo.png";
 const logo2 = "/images/logo2.png";
+
+// Add each staff member's real details and image path here.
+// Example image path: "/images/team/ada-okafor.jpg"
+const teamMembers = [
+  {
+    name: "Michael Kevin Ifebuche",
+    role: "President & Chief Executive",
+    bio: "Provides leadership and strategic direction for MIFEB GLOBAL, guiding the company's vision, business development and commitment to delivering quality construction and professional development services.",
+    image: "/images/kevin2.jpg"
+  },
+  {
+    name: "Chinedu Melvin Benjamin",
+    role: "Vice President & Technology Lead",
+    bio: "Supports organisational leadership and digital development at MIFEB GLOBAL, contributing to the company's technology, online presence and efforts to improve communication and service delivery.",
+    image: "/images/melvin3.jpg"
+  },
+  {
+    name: "Chigbo Emmanuel Michael",
+    role: "Operations Manager",
+    bio: "Coordinates operational activities and supports the effective delivery of the company's services, helping ensure smooth workflows, team collaboration and client satisfaction.",
+    image: "/images/chigbo.jpg"
+  },
+  {
+    name: "Agbo Ifeanyi Nobert",
+    role: "Graphic Designer & Creative Lead",
+    bio: "Supports the company's visual identity and creative communication through graphic design, promotional materials and visual content that strengthen the MIFEB GLOBAL brand.",
+    image: "/images/agbo.jpg"
+  }
+];
+
+const socialLinks = [
+  { name: "Facebook", href: "https://www.facebook.com/share/1ETB1g399W/", icon: Facebook },
+  { name: "LinkedIn", href: "https://www.linkedin.com/company/mifeb-global/", icon: Linkedin },
+  { name: "Instagram", href: "https://www.instagram.com/mifebglobal?evlk=M2Z0NzRpZ2tjZDFm", icon: Instagram },
+  { name: "YouTube", href: "https://youtube.com/@mifebgroup6214?si=da80TAZxsZG-Qmti", icon: Youtube }
+];
+
+// Selected photographs and architectural visuals supplied in the MIFEB GLOBAL brochure.
+// Keep these files in public/images/mifeb/ when deploying the website.
+const projectGallery = [
+  { image: "/images/mifeb/project-house-front.jpg", title: "Residential building concept", type: "Architectural design" },
+  { image: "/images/mifeb/project-residential-design-1.jpg", title: "Residential property design", type: "Architectural design" },
+  { image: "/images/mifeb/project-residential-design-2.jpg", title: "House design concept", type: "Architectural design" },
+  { image: "/images/mifeb/project-residential-design-3.jpg", title: "Residential exterior concept", type: "Architectural design" },
+  { image: "/images/mifeb/project-site-survey.jpg", title: "Site survey and assessment", type: "Construction activity" },
+  { image: "/images/mifeb/project-construction-worker.jpg", title: "On-site construction work", type: "Construction activity" },
+  { image: "/images/mifeb/project-building-site.jpg", title: "Building under construction", type: "Construction activity" },
+  { image: "/images/mifeb/project-site-materials.jpg", title: "Construction site operations", type: "Construction activity" }
+];
+
+const graduateGallery = [
+  { image: "/images/mifeb/graduate-portrait-1.jpg", alt: "MIFEB GLOBAL graduate at a graduation ceremony" },
+  { image: "/images/mifeb/graduate-portrait-2.jpg", alt: "MIFEB GLOBAL graduate holding a certificate" },
+  { image: "/images/mifeb/graduate-portrait-3.jpg", alt: "MIFEB GLOBAL graduate in graduation attire" },
+  { image: "/images/mifeb/graduate-event-1.jpg", alt: "MIFEB GLOBAL graduation presentation" },
+  { image: "/images/mifeb/graduate-event-2.jpg", alt: "MIFEB GLOBAL graduation event" }
+];
 
 const offerings = [
   {
@@ -90,18 +150,18 @@ const offerings = [
   {
     id: "construction",
     number: "04",
-    category: "PROJECT & PROPERTY SERVICES",
-    title: "Construction Services",
+    category: "CONSTRUCTION & REAL ESTATE",
+    title: "Construction & Real Estate Development",
     duration: "Project-based",
     price: "Project quotation",
     description:
-      "Get support for construction, renovation and property development projects, with scope and delivery agreed around your requirements.",
+      "MIFEB GLOBAL is first and foremost a construction and real estate company, providing building, infrastructure, renovation and property development solutions shaped around each client's requirements.",
     icon: HardHat,
     points: [
-      "Residential and commercial building",
-      "Renovation and remodelling",
-      "Project planning and coordination",
-      "Building finishing and consultation"
+      "Residential and commercial building projects",
+      "Building and infrastructure solutions",
+      "Real estate and property development",
+      "Renovation, project coordination and consultation"
     ],
     audience:
       "Property owners, landowners, investors, developers, businesses and organisations."
@@ -187,7 +247,7 @@ function App() {
       <div className="bg-forest text-white/80 text-xs">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-2.5 sm:px-8">
           <span className="tracking-[.16em] uppercase">
-            Professional growth. Practical impact.
+            Construction. Knowledge. Professional development.
           </span>
 
           <span className="hidden items-center gap-2 sm:flex">
@@ -224,13 +284,13 @@ function App() {
           </button>
 
           <div className="hidden items-center gap-8 md:flex">
-            {["home", "about", "offerings", "process", "faq"].map((item) => (
+            {["home", "about", "projects", "team", "offerings", "process", "faq"].map((item) => (
               <button
                 key={item}
                 onClick={() => goTo(item)}
                 className="nav-link"
               >
-                {item === "faq" ? "FAQs" : item}
+                {item === "faq" ? "FAQs" : item === "projects" ? "Projects" : item}
               </button>
             ))}
 
@@ -254,14 +314,14 @@ function App() {
 
         {mobileOpen && (
           <div className="max-h-[calc(100vh-88px)] overflow-y-auto border-t border-black/5 bg-cream px-5 py-4 shadow-lg md:hidden">
-            {["home", "about", "offerings", "process", "faq", "contact"].map(
+            {["home", "about", "projects", "team", "offerings", "process", "faq", "contact"].map(
               (item) => (
                 <button
                   key={item}
                   onClick={() => goTo(item)}
                   className="block w-full border-b border-black/5 py-3 text-left text-sm font-semibold capitalize text-forest"
                 >
-                  {item === "faq" ? "FAQs" : item}
+                  {item === "faq" ? "FAQs" : item === "projects" ? "Projects" : item}
                 </button>
               )
             )}
@@ -287,20 +347,18 @@ function App() {
 <div className="max-w-3xl">
   <div className="mb-7 inline-flex items-center gap-2 rounded-full border border-gold/40 bg-white/10 px-4 py-2 text-xs font-semibold tracking-wide text-gold-light">
     <Sparkles className="h-3.5 w-3.5 text-gold" />
-    GROW WITH PURPOSE. LEAD WITH CONFIDENCE.
+    BUILDING PEOPLE. DEVELOPING BUSINESSES.
   </div>
 
   <h1 className="font-display text-5xl font-extrabold leading-[1.06] tracking-[-.065em] sm:text-6xl lg:text-[4.65rem] text-white">
-    Build your next chapter.{" "}
+    Building people. Developing businesses.{" "}
     <span className="text-gold-light">
-      Lead what comes next.
+      Creating opportunities.
     </span>
   </h1>
 
   <p className="mt-7 max-w-xl text-base leading-8 text-white/75 sm:text-lg">
-    Professional development, business education, workplace
-    training and construction-related solutions designed to move
-    people and organisations forward.
+      "Impacting our world through construction, knowledge building, and professional development services."
   </p>
 
   <div className="mt-10 flex flex-col gap-3 sm:flex-row">
@@ -342,8 +400,8 @@ function App() {
             <div className="relative mx-auto w-full max-w-[31rem]">
               <div className="relative min-h-[420px] overflow-hidden rounded-[2rem] border border-white/10 bg-navy-light shadow-2xl sm:min-h-[500px]">
                 <img
-                  src={kevin}
-                  alt="MIFEB GLOBAL professionals collaborating on business and construction projects"
+                  src="/images/kevin.jpg"
+                  alt="Residential building featured in the MIFEB GLOBAL corporate brochure"
                   className="absolute inset-0 h-full w-full object-cover object-center"
                   loading="eager"
                 />
@@ -353,13 +411,13 @@ function App() {
 
                 <div className="absolute bottom-0 left-0 right-0 p-7 sm:p-9">
                   <p className="text-xs font-bold uppercase tracking-[.25em] text-lime">
-                    The MIFEB approach
+                    Our commitment
                   </p>
                   <p className="mt-3 max-w-sm font-display text-3xl font-bold leading-tight tracking-[-.04em] text-white sm:text-4xl">
-                    Knowledge that creates momentum.
+                    Building people. Developing businesses. Creating opportunities.
                   </p>
                   <p className="mt-3 max-w-xs text-sm leading-6 text-white/80">
-                    Develop the skills. Strengthen the team. Deliver the project.
+                    Professional training, real estate education and building construction.
                   </p>
                 </div>
               </div>
@@ -415,11 +473,17 @@ function App() {
 
             <div className="pt-1">
               <p className="max-w-2xl text-lg leading-8 text-muted">
-                MIFEB GLOBAL is focused on professional development, business
-                education, organisational training and construction-related
-                services. We connect learning with practical business needs,
-                helping individuals build capability and organisations
-                strengthen performance.
+                MIFEB GLOBAL is a development-focused organisation committed to
+                helping individuals, professionals and organisations grow through
+                practical learning, leadership development, real estate education
+                and building construction services. Our core focus is construction
+                and real estate, providing building and infrastructure solutions
+                shaped around client needs.
+              </p>
+              <p className="mt-5 max-w-2xl text-sm leading-7 text-muted">
+                We value practical knowledge, professional conduct and dependable
+                service. We work closely with our clients to understand their goals
+                and provide thoughtful solutions that support lasting value.
               </p>
 
               <div className="mt-10 grid gap-7 sm:grid-cols-2">
@@ -431,8 +495,8 @@ function App() {
                   </h3>
 
                   <p className="mt-2 text-sm leading-6 text-muted">
-                    Clear communication, responsible service and expectations
-                    agreed with every client.
+                    Professional conduct, dependable service and clear expectations
+                    throughout every engagement.
                   </p>
                 </div>
 
@@ -444,11 +508,133 @@ function App() {
                   </h3>
 
                   <p className="mt-2 text-sm leading-6 text-muted">
-                    Solutions shaped around real learning goals, workplace
-                    priorities and project requirements.
+                    Understanding each client's goals and providing thoughtful
+                    solutions that support lasting value.
                   </p>
                 </div>
               </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Construction and project portfolio */}
+        <section
+          id="projects"
+          className="scroll-mt-24 bg-[#F5F6FA] px-5 py-24 sm:px-8 lg:py-28"
+        >
+          <div className="mx-auto max-w-7xl">
+            <div className="max-w-2xl">
+              <p className="eyebrow">CONSTRUCTION & PROJECT PORTFOLIO</p>
+              <h2 className="section-title mt-5">
+                Building with <span className="text-gold-dark">purpose.</span>
+              </h2>
+              <p className="mt-5 text-sm leading-7 text-muted">
+                Explore selected building concepts, architectural visuals and
+                construction activities featured in the MIFEB GLOBAL corporate
+                brochure. The gallery distinguishes design concepts from site
+                activities for clarity.
+              </p>
+            </div>
+
+            <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+              {projectGallery.map((item) => (
+                <figure key={item.image} className="group overflow-hidden rounded-2xl bg-white shadow-sm">
+                  <div className="aspect-[4/3] overflow-hidden bg-[#E8EAF0]">
+                    <img
+                      src={item.image}
+                      alt={item.title}
+                      loading="lazy"
+                      className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+                    />
+                  </div>
+                  <figcaption className="p-5">
+                    <span className="text-[10px] font-extrabold uppercase tracking-[.16em] text-gold-dark">{item.type}</span>
+                    <h3 className="mt-2 font-display text-base font-extrabold text-forest">{item.title}</h3>
+                  </figcaption>
+                </figure>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Team */}
+        <section
+          id="team"
+          className="scroll-mt-24 bg-white px-5 py-24 sm:px-8 lg:py-28"
+        >
+          <div className="mx-auto max-w-7xl">
+            <div className="mx-auto max-w-2xl text-center">
+              <p className="eyebrow">THE PEOPLE BEHIND THE WORK</p>
+              <h2 className="section-title mt-5">
+                Meet the <span className="text-gold-dark">MIFEB GLOBAL team.</span>
+              </h2>
+              <p className="mt-5 text-sm leading-7 text-muted">
+                Our people bring together the experience, ideas and commitment
+                that support our construction, real estate and professional
+                development work.
+              </p>
+            </div>
+
+            <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+              {teamMembers.map((member, index) => (
+                <article
+                  key={`${member.name}-${index}`}
+                  className="overflow-hidden rounded-[1.5rem] border border-black/[.07] bg-cream shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-soft"
+                >
+                  <div className="grid aspect-[4/4.2] place-items-center overflow-hidden bg-[#E8E2D6]">
+                    {member.image ? (
+                      <img
+                        src={member.image}
+                        alt={member.name}
+                        className="h-full w-full object-cover"
+                        loading="lazy"
+                      />
+                    ) : (
+                      <div className="flex h-full w-full flex-col items-center justify-center gap-3 text-forest/50">
+                        <Users className="h-12 w-12" />
+                        <span className="text-xs font-bold uppercase tracking-[.16em]">Team photo</span>
+                      </div>
+                    )}
+                  </div>
+                  <div className="p-6">
+                    <p className="text-[10px] font-extrabold uppercase tracking-[.18em] text-gold-dark">
+                      {member.role}
+                    </p>
+                    <h3 className="mt-2 font-display text-lg font-extrabold text-forest">
+                      {member.name}
+                    </h3>
+                    <p className="mt-3 text-sm leading-6 text-muted">{member.bio}</p>
+                  </div>
+                </article>
+              ))}
+            </div>
+            <p className="mt-6 text-center text-xs leading-6 text-muted">
+              Replace the sample names, roles, biographies and image paths in the teamMembers array with the approved team information before publishing.
+            </p>
+          </div>
+        </section>
+
+        {/* Graduation and learning milestones */}
+        <section className="px-5 py-24 sm:px-8 lg:py-28">
+          <div className="mx-auto max-w-7xl">
+            <div className="max-w-2xl">
+              <p className="eyebrow">GRADUATION & LEARNING MILESTONES</p>
+              <h2 className="section-title mt-5">
+                Celebrating <span className="text-gold-dark">achievement.</span>
+              </h2>
+              <p className="mt-5 text-sm leading-7 text-muted">
+                Celebrating MIFEB GLOBAL graduands who have completed their
+                learning journey. Their achievements reflect dedication,
+                personal growth and a commitment to applying the knowledge and
+                skills gained.
+              </p>
+            </div>
+            <div className="mt-12 grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-5">
+              {graduateGallery.map((item) => (
+                <div key={item.image} className="overflow-hidden rounded-2xl bg-[#F1F2F6] p-3">
+                  <img src={item.image} alt={item.alt} loading="lazy" className="h-64 w-full rounded-xl object-cover object-top" />
+                </div>
+              ))}
             </div>
           </div>
         </section>
@@ -704,7 +890,7 @@ function App() {
               <div className="grid grid-cols-[1fr_auto] items-center gap-4 px-6 py-6">
                 <div>
                   <p className="font-display font-extrabold">
-                    Construction Services
+                    Construction & Real Estate Development
                   </p>
                   <p className="mt-1 text-xs text-muted">
                     Project assessment and quotation
@@ -836,7 +1022,7 @@ function App() {
 
                 {/* Office address */}
                 <a
-                  href="https://www.google.com/maps/search/?api=1&query=No+1+Mifeb+Avenue+Don+Bosco+Powerline+Junction+Kubwa+Abuja"
+                  href="https://www.google.com/maps/search/?api=1&query=No+1+Mifeb+Avenue+by+Berith+Specialist+Hospital+F01+Estate+Kubwa+Abuja+Nigeria"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="group flex items-start gap-4"
@@ -849,11 +1035,66 @@ function App() {
                     <span className="block text-xs text-muted">Office address</span>
 
                     <span className="block max-w-sm text-sm font-bold leading-6 text-forest">
-                      No. 1 Mifeb Avenue, Don Bosco, By Saint John Mary Vianney
-                      Catholic Church, Powerline Junction, Kubwa, Abuja.
+                      No. 1 Mifeb Avenue, by Berith Specialist Hospital, F01 Estate,
+                      Kubwa, FCT Abuja, Nigeria.
                     </span>
                   </span>
                 </a>
+
+                {/* Social Media Links */}
+<div className="pt-3">
+  <p className="mb-4 text-xs font-bold uppercase tracking-[.15em] text-muted">
+    Connect with us
+  </p>
+
+  <div className="flex flex-wrap items-center gap-3">
+
+    <a
+      href="https://www.facebook.com/share/1ETB1g399W/"
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="MIFEB GLOBAL on Facebook"
+      className="grid h-11 w-11 place-items-center rounded-xl bg-white text-[#1877F2] shadow-sm transition hover:-translate-y-1 hover:bg-[#1877F2] hover:text-white"
+    >
+      <Facebook className="h-5 w-5" />
+    </a>
+
+    <a
+      href="https://www.linkedin.com/company/mifeb-global/"
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="MIFEB GLOBAL on LinkedIn"
+      className="grid h-11 w-11 place-items-center rounded-xl bg-white text-[#0A66C2] shadow-sm transition hover:-translate-y-1 hover:bg-[#0A66C2] hover:text-white"
+    >
+      <Linkedin className="h-5 w-5" />
+    </a>
+
+    <a
+      href="https://www.instagram.com/mifebglobal?evlk=M2Z0NzRpZ2tjZDFm"
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="MIFEB GLOBAL on Instagram"
+      className="grid h-11 w-11 place-items-center rounded-xl bg-white text-[#E4405F] shadow-sm transition hover:-translate-y-1 hover:bg-[#E4405F] hover:text-white"
+    >
+      <Instagram className="h-5 w-5" />
+    </a>
+
+    <a
+      href="https://youtube.com/@mifebgroup6214?si=da80TAZxsZG-Qmti"
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="MIFEB GLOBAL on YouTube"
+      className="grid h-11 w-11 place-items-center rounded-xl bg-white text-[#FF0000] shadow-sm transition hover:-translate-y-1 hover:bg-[#FF0000] hover:text-white"
+    >
+      <Youtube className="h-5 w-5" />
+    </a>
+
+  </div>
+
+  <p className="mt-3 text-xs text-muted">
+    Follow MIFEB GLOBAL for updates, opportunities and insights.
+  </p>
+</div>
               </div>
             </div>
 
@@ -957,11 +1198,11 @@ function App() {
           <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-6 md:flex-row md:items-center">
             <div>
               <p className="text-xs font-extrabold uppercase tracking-[.2em] text-forest/60">
-                READY TO MOVE FORWARD?
+                LET'S BUILD AND GROW TOGETHER
               </p>
 
               <h2 className="mt-2 font-display text-3xl font-extrabold tracking-[-.05em] text-forest sm:text-4xl">
-                Let's turn your ambition into action.
+                Let's make your dream home and professional development goals a reality. Contact us today.
               </h2>
             </div>
 
@@ -983,7 +1224,7 @@ function App() {
           <div className="max-w-sm">
             <div className="flex items-center gap-3">
               <img
-                src={logo2}
+                src={logo}
                 alt="MIFEB GLOBAL Logo"
                 className="h-12 w-12 rounded-xl object-contain"
               />
@@ -994,9 +1235,10 @@ function App() {
             </div>
 
             <p className="mt-5 text-sm leading-7 text-white/55">
-              Empowering creative leaders through professional development,
-              business education, organisational training and
-              construction-related solutions.
+              Impacting our world through construction, knowledge building and
+              professional development services. We provide building,
+              infrastructure and real estate solutions while helping people
+              and organisations strengthen their capabilities.
             </p>
 
             <div className="mt-6 space-y-3 text-sm text-white/70">
@@ -1016,6 +1258,25 @@ function App() {
                 08121771002
               </a>
             </div>
+
+            <div className="mt-7">
+              <p className="text-xs font-extrabold uppercase tracking-[.18em] text-lime">Follow MIFEB GLOBAL</p>
+              <div className="mt-4 flex items-center gap-3">
+                {socialLinks.map(({ name, href, icon: Icon }) => (
+                  <a
+                    key={name}
+                    href={href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`MIFEB GLOBAL on ${name}`}
+                    title={name}
+                    className="grid h-10 w-10 place-items-center rounded-full border border-white/15 text-white/75 transition hover:border-gold hover:bg-gold hover:text-forest"
+                  >
+                    <Icon className="h-4 w-4" />
+                  </a>
+                ))}
+              </div>
+            </div>
           </div>
 
           <div className="grid grid-cols-2 gap-12 sm:gap-20">
@@ -1025,13 +1286,13 @@ function App() {
               </p>
 
               <div className="mt-5 space-y-3 text-sm text-white/65">
-                {["about", "offerings", "process", "faq"].map((x) => (
+                {["about", "projects", "team", "offerings", "process", "faq"].map((x) => (
                   <button
                     key={x}
                     onClick={() => goTo(x)}
                     className="block capitalize transition hover:text-white"
                   >
-                    {x === "faq" ? "FAQs" : x}
+                    {x === "faq" ? "FAQs" : x === "projects" ? "Projects" : x}
                   </button>
                 ))}
               </div>
