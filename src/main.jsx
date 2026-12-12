@@ -32,8 +32,6 @@ import "./styles.css";
 const logo = "/images/logo.png";
 const logo2 = "/images/logo2.png";
 
-// Add each staff member's real details and image path here.
-// Example image path: "/images/team/ada-okafor.jpg"
 const teamMembers = [
   {
     name: "Michael Kevin Ifebuche",
@@ -68,8 +66,6 @@ const socialLinks = [
   { name: "YouTube", href: "https://youtube.com/@mifebgroup6214?si=da80TAZxsZG-Qmti", icon: Youtube }
 ];
 
-// Selected photographs and architectural visuals supplied in the MIFEB GLOBAL brochure.
-// Keep these files in public/images/mifeb/ when deploying the website.
 const projectGallery = [
   { image: "/images/mifeb/project-house-front.jpg", title: "Residential building concept", type: "Architectural design" },
   { image: "/images/mifeb/project-residential-design-1.jpg", title: "Residential property design", type: "Architectural design" },
@@ -608,9 +604,6 @@ function App() {
                 </article>
               ))}
             </div>
-            <p className="mt-6 text-center text-xs leading-6 text-muted">
-              Replace the sample names, roles, biographies and image paths in the teamMembers array with the approved team information before publishing.
-            </p>
           </div>
         </section>
 
@@ -743,13 +736,6 @@ function App() {
                 );
               })}
             </div>
-
-            <p className="mt-6 text-xs leading-6 text-muted">
-              Programme fees shown are the published totals in the product
-              information provided. Confirm current fees, schedules and service
-              availability with MIFEB GLOBAL before making payment or
-              commitments.
-            </p>
           </div>
         </section>
 
