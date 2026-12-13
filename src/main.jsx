@@ -546,7 +546,7 @@ function App() {
                 <figure key={item.image} className="group overflow-hidden rounded-2xl bg-white shadow-sm">
                   <div className="aspect-[4/3] overflow-hidden bg-[#E8EAF0]">
                     <img
-                      src={item.image}
+                      src={`${item.image}?v=2`}
                       alt={item.title}
                       loading="lazy"
                       className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
@@ -580,7 +580,7 @@ function App() {
             <div className="mt-12 grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-5">
               {graduateGallery.map((item) => (
                 <div key={item.image} className="overflow-hidden rounded-2xl bg-[#F1F2F6] p-3">
-                  <img src={item.image} alt={item.alt} loading="lazy" className="h-64 w-full rounded-xl object-cover object-top" />
+                  <img src={`${item.image}?v=2`} alt={item.alt} loading="lazy" className="h-64 w-full rounded-xl object-cover object-top" />
                 </div>
               ))}
             </div>
