@@ -41,9 +41,9 @@ const socialLinks = [
 
 const projectGallery = [
   { image: "/images/mifeb/project-house-front.jpg", title: "Residential building concept", type: "Architectural design" },
-  { image: "/images/mifeb/house1.jpg", title: "Residential building concept", type: "Architectural design" },
+  { image: "/images/mifeb/project-house-front-2.jpg", title: "Residential building concept", type: "Architectural design" },
   { image: "/images/mifeb/project-residential-design-1.jpg", title: "Residential property design", type: "Architectural design" },
-  { image: "/images/mifeb/project-residential-design-2.jpg", title: "House design concept", type: "Architectural design" },
+  { image: "/images/mifeb/houseDesign.jpg", title: "House design concept", type: "Architectural design" },
   { image: "/images/mifeb/project-residential-design-3.jpg", title: "Residential exterior concept", type: "Architectural design" },
   { image: "/images/mifeb/project-site-survey.jpg", title: "Site survey and assessment", type: "Construction activity" },
   { image: "/images/mifeb/project-construction-worker.jpg", title: "On-site construction work", type: "Construction activity" },
@@ -54,9 +54,12 @@ const projectGallery = [
 const graduateGallery = [
   { image: "/images/mifeb/graduate-portrait-1.jpg", alt: "MIFEB GLOBAL graduate at a graduation ceremony" },
   { image: "/images/mifeb/graduate-portrait-2.jpg", alt: "MIFEB GLOBAL graduate holding a certificate" },
-  { image: "/images/mifeb/graduate-portrait-3.jpg", alt: "MIFEB GLOBAL graduate in graduation attire" },
+  { image: "/images/mifeb/graduate-event-3.jpg", alt: "MIFEB GLOBAL graduate in graduation attire" },
   { image: "/images/mifeb/graduate-event-1.jpg", alt: "MIFEB GLOBAL graduation presentation" },
-  { image: "/images/mifeb/graduate-event-2.jpg", alt: "MIFEB GLOBAL graduation event" }
+  { image: "/images/mifeb/graduate-event-2.jpg", alt: "MIFEB GLOBAL graduation event" },
+  { image: "/images/mifeb/graduate-event-4.jpg", alt: "MIFEB GLOBAL graduation event" },
+  { image: "/images/mifeb/graduate-event-5.jpg", alt: "MIFEB GLOBAL graduation event" },
+  { image: "/images/mifeb/graduate-event-6.jpg", alt: "MIFEB GLOBAL graduation event" },
 ];
 
 const offerings = [
@@ -1162,7 +1165,7 @@ function App() {
           <div className="max-w-sm">
             <div className="flex items-center gap-3">
               <img
-                src={logo}
+                src={logo2}
                 alt="MIFEB GLOBAL Logo"
                 className="h-12 w-12 rounded-xl object-contain"
               />
