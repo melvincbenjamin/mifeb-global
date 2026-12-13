@@ -175,7 +175,8 @@ function App() {
     "Real Estate & Leadership Development"
   );
   const [submitted, setSubmitted] = useState(false);
-
+  const [showFullBio, setShowFullBio] = useState(false);
+  
   const goTo = (id) => {
     setMobileOpen(false);
     const element = document.getElementById(id);
@@ -257,7 +258,7 @@ function App() {
           </button>
 
           <div className="hidden items-center gap-8 md:flex">
-            {["home", "about", "projects", "team", "offerings", "process", "faq"].map((item) => (
+            {["home", "about", "projects", "offerings", "process", "faq"].map((item) => (
               <button
                 key={item}
                 onClick={() => goTo(item)}
@@ -287,7 +288,7 @@ function App() {
 
         {mobileOpen && (
           <div className="max-h-[calc(100vh-88px)] overflow-y-auto border-t border-black/5 bg-cream px-5 py-4 shadow-lg md:hidden">
-            {["home", "about", "projects", "team", "offerings", "process", "faq", "contact"].map(
+            {["home", "about", "projects", "offerings", "process", "faq", "contact"].map(
               (item) => (
                 <button
                   key={item}
@@ -369,7 +370,6 @@ function App() {
   </div>
 </div>
 
-            
 {/* Hero image */}
 <div className="relative mx-auto w-full max-w-[31rem]">
   <div className="relative min-h-[620px] overflow-hidden rounded-[2rem] border border-white/10 bg-navy-light shadow-2xl sm:min-h-[680px]">
@@ -405,18 +405,32 @@ function App() {
       <div className="mt-3 max-w-lg space-y-2 text-[11px] leading-[1.6] text-white/90 sm:text-xs">
 
         <p>
-          A Civil Engineering professional, entrepreneur, and Real Estate and Leadership Expert passionate about business development, professional excellence, human capacity development, and transformational leadership.
+          A Civil Engineering professional, entrepreneur, and Real Estate and Leadership Expert passionate about business development, professional excellence, and transformational leadership.
         </p>
 
-        <p>
-          Through MIFEB GLOBAL, he champions professional development, recruitment, skills development, quality assurance, and human capital advancement.
-        </p>
+        {showFullBio && (
+          <>
+            <p>
+              Through MIFEB GLOBAL, he champions professional development, recruitment, skills development, quality assurance, and human capital advancement.
+            </p>
 
-        <p>
-          Driven by a vision for meaningful impact and sustainable development, he believes in knowledge, innovation, strategic thinking, and purposeful leadership.
-        </p>
+            <p>
+              Driven by a vision for meaningful impact and sustainable development, he believes in knowledge, innovation, strategic thinking, and purposeful leadership.
+            </p>
+          </>
+        )}
 
       </div>
+
+      <button
+        type="button"
+        onClick={() => setShowFullBio((prev) => !prev)}
+        aria-expanded={showFullBio}
+        className="mt-3 inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-wider text-lime transition-colors hover:text-white sm:text-xs"
+      >
+        {showFullBio ? "View Less" : "View More"}
+        <span>{showFullBio ? "↑" : "→"}</span>
+      </button>
 
       <p className="mt-4 text-[10px] font-extrabold uppercase tracking-[.18em] text-lime sm:text-xs">
         "Empowering Creative Leaders."
@@ -435,9 +449,8 @@ function App() {
     </p>
   </div>
 </div>
-
-          </div>
-        </section>
+</div>
+</section>
 
         {/* Focus areas */}
         <section className="border-b border-black/5 bg-white">
