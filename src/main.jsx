@@ -32,33 +32,6 @@ import "./styles.css";
 const logo = "/images/logo.png";
 const logo2 = "/images/logo2.png";
 
-const teamMembers = [
-  {
-    name: "Michael Kevin Ifebuche",
-    role: "President & Chief Executive",
-    bio: "Provides leadership and strategic direction for MIFEB GLOBAL, guiding the company's vision, business development and commitment to delivering quality construction and professional development services.",
-    image: "/images/kevin2.jpg"
-  },
-  {
-    name: "Chinedu Melvin Benjamin",
-    role: "Vice President & Technology Lead",
-    bio: "Supports organisational leadership and digital development at MIFEB GLOBAL, contributing to the company's technology, online presence and efforts to improve communication and service delivery.",
-    image: "/images/melvin3.jpg"
-  },
-  {
-    name: "Chigbo Emmanuel Michael",
-    role: "Operations Manager",
-    bio: "Coordinates operational activities and supports the effective delivery of the company's services, helping ensure smooth workflows, team collaboration and client satisfaction.",
-    image: "/images/chigbo.jpg"
-  },
-  {
-    name: "Agbo Ifeanyi Nobert",
-    role: "Graphic Designer & Creative Lead",
-    bio: "Supports the company's visual identity and creative communication through graphic design, promotional materials and visual content that strengthen the MIFEB GLOBAL brand.",
-    image: "/images/agbo.jpg"
-  }
-];
-
 const socialLinks = [
   { name: "Facebook", href: "https://www.facebook.com/share/1ETB1g399W/", icon: Facebook },
   { name: "LinkedIn", href: "https://www.linkedin.com/company/mifeb-global/", icon: Linkedin },
@@ -68,6 +41,7 @@ const socialLinks = [
 
 const projectGallery = [
   { image: "/images/mifeb/project-house-front.jpg", title: "Residential building concept", type: "Architectural design" },
+  { image: "/images/mifeb/house1.jpg", title: "Residential building concept", type: "Architectural design" },
   { image: "/images/mifeb/project-residential-design-1.jpg", title: "Residential property design", type: "Architectural design" },
   { image: "/images/mifeb/project-residential-design-2.jpg", title: "House design concept", type: "Architectural design" },
   { image: "/images/mifeb/project-residential-design-3.jpg", title: "Residential exterior concept", type: "Architectural design" },
@@ -243,7 +217,7 @@ function App() {
       <div className="bg-forest text-white/80 text-xs">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-2.5 sm:px-8">
           <span className="tracking-[.16em] uppercase">
-            Construction. Knowledge. Professional development.
+            Construction. Real Estate Development. Professional Training.
           </span>
 
           <span className="hidden items-center gap-2 sm:flex">
@@ -392,41 +366,73 @@ function App() {
   </div>
 </div>
 
-            {/* Hero image */}
-            <div className="relative mx-auto w-full max-w-[31rem]">
-              <div className="relative min-h-[420px] overflow-hidden rounded-[2rem] border border-white/10 bg-navy-light shadow-2xl sm:min-h-[500px]">
-                <img
-                  src="/images/kevin.jpg"
-                  alt="Residential building featured in the MIFEB GLOBAL corporate brochure"
-                  className="absolute inset-0 h-full w-full object-cover object-center"
-                  loading="eager"
-                />
+            
+{/* Hero image */}
+<div className="relative mx-auto w-full max-w-[31rem]">
+  <div className="relative min-h-[620px] overflow-hidden rounded-[2rem] border border-white/10 bg-navy-light shadow-2xl sm:min-h-[680px]">
 
-                <div className="absolute inset-0 bg-gradient-to-t from-forest/95 via-forest/20 to-transparent" />
-                <div className="absolute inset-0 rounded-[2rem] ring-1 ring-inset ring-white/10" />
+    <img
+      src="/images/kevin2.jpg"
+      alt="Engr. Michael Kevin Ifebuche, CEO of MIFEB GLOBAL"
+      className="absolute inset-0 h-full w-full object-cover object-center"
+      loading="eager"
+    />
 
-                <div className="absolute bottom-0 left-0 right-0 p-7 sm:p-9">
-                  <p className="text-xs font-bold uppercase tracking-[.25em] text-lime">
-                    Our commitment
-                  </p>
-                  <p className="mt-3 max-w-sm font-display text-3xl font-bold leading-tight tracking-[-.04em] text-white sm:text-4xl">
-                    Building people. Developing businesses. Creating opportunities.
-                  </p>
-                  <p className="mt-3 max-w-xs text-sm leading-6 text-white/80">
-                    Professional training, real estate education and building construction.
-                  </p>
-                </div>
-              </div>
+    {/* Dark gradient overlay */}
+    <div className="absolute inset-0 bg-gradient-to-t from-forest via-forest/85 to-transparent" />
 
-              <div className="absolute -bottom-5 -left-3 rounded-2xl bg-white px-5 py-4 text-forest shadow-soft sm:-left-6">
-                <p className="text-[10px] font-extrabold uppercase tracking-[.2em] text-muted">
-                  One clear direction
-                </p>
-                <p className="mt-1 font-display text-lg font-extrabold">
-                  Growth with purpose.
-                </p>
-              </div>
-            </div>
+    {/* Border overlay */}
+    <div className="absolute inset-0 rounded-[2rem] ring-1 ring-inset ring-white/10" />
+
+    {/* CEO biography */}
+    <div className="absolute bottom-0 left-0 right-0 z-10 p-5 sm:p-7">
+
+      <p className="text-[10px] font-bold uppercase tracking-[.25em] text-lime sm:text-xs">
+        About the CEO
+      </p>
+
+      <h3 className="mt-2 font-display text-2xl font-bold leading-tight tracking-[-.03em] text-white sm:text-3xl">
+        Engr. Michael Kevin Ifebuche
+      </h3>
+
+      <p className="mt-2 text-[10px] font-semibold uppercase leading-relaxed tracking-wide text-lime sm:text-xs">
+        Business Leader | Engineer | Entrepreneur | Visionary
+      </p>
+
+      <div className="mt-3 max-w-lg space-y-2 text-[11px] leading-[1.6] text-white/90 sm:text-xs">
+
+        <p>
+          A Civil Engineering professional, entrepreneur, and Real Estate and Leadership Expert passionate about business development, professional excellence, human capacity development, and transformational leadership.
+        </p>
+
+        <p>
+          Through MIFEB GLOBAL, he champions professional development, recruitment, skills development, quality assurance, and human capital advancement.
+        </p>
+
+        <p>
+          Driven by a vision for meaningful impact and sustainable development, he believes in knowledge, innovation, strategic thinking, and purposeful leadership.
+        </p>
+
+      </div>
+
+      <p className="mt-4 text-[10px] font-extrabold uppercase tracking-[.18em] text-lime sm:text-xs">
+        "Empowering Creative Leaders."
+      </p>
+
+    </div>
+  </div>
+
+  {/* Floating message card */}
+  <div className="absolute -bottom-5 -left-3 z-20 rounded-2xl bg-white px-5 py-4 text-forest shadow-soft sm:-left-6">
+    <p className="text-[10px] font-extrabold uppercase tracking-[.2em] text-muted">
+      One clear direction
+    </p>
+    <p className="mt-1 font-display text-lg font-extrabold">
+      Growth with purpose.
+    </p>
+  </div>
+</div>
+
           </div>
         </section>
 
@@ -548,60 +554,6 @@ function App() {
                     <h3 className="mt-2 font-display text-base font-extrabold text-forest">{item.title}</h3>
                   </figcaption>
                 </figure>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* Team */}
-        <section
-          id="team"
-          className="scroll-mt-24 bg-white px-5 py-24 sm:px-8 lg:py-28"
-        >
-          <div className="mx-auto max-w-7xl">
-            <div className="mx-auto max-w-2xl text-center">
-              <p className="eyebrow">THE PEOPLE BEHIND THE WORK</p>
-              <h2 className="section-title mt-5">
-                Meet the <span className="text-gold-dark">MIFEB GLOBAL team.</span>
-              </h2>
-              <p className="mt-5 text-sm leading-7 text-muted">
-                Our people bring together the experience, ideas and commitment
-                that support our construction, real estate and professional
-                development work.
-              </p>
-            </div>
-
-            <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-              {teamMembers.map((member, index) => (
-                <article
-                  key={`${member.name}-${index}`}
-                  className="overflow-hidden rounded-[1.5rem] border border-black/[.07] bg-cream shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-soft"
-                >
-                  <div className="grid aspect-[4/4.2] place-items-center overflow-hidden bg-[#E8E2D6]">
-                    {member.image ? (
-                      <img
-                        src={member.image}
-                        alt={member.name}
-                        className="h-full w-full object-cover"
-                        loading="lazy"
-                      />
-                    ) : (
-                      <div className="flex h-full w-full flex-col items-center justify-center gap-3 text-forest/50">
-                        <Users className="h-12 w-12" />
-                        <span className="text-xs font-bold uppercase tracking-[.16em]">Team photo</span>
-                      </div>
-                    )}
-                  </div>
-                  <div className="p-6">
-                    <p className="text-[10px] font-extrabold uppercase tracking-[.18em] text-gold-dark">
-                      {member.role}
-                    </p>
-                    <h3 className="mt-2 font-display text-lg font-extrabold text-forest">
-                      {member.name}
-                    </h3>
-                    <p className="mt-3 text-sm leading-6 text-muted">{member.bio}</p>
-                  </div>
-                </article>
               ))}
             </div>
           </div>
