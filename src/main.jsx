@@ -1,5 +1,4 @@
-
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
 import {
   ArrowRight,
@@ -12,6 +11,8 @@ import {
   HardHat,
   Check,
   ChevronDown,
+  ChevronLeft,
+  ChevronRight,
   MoveUpRight,
   Sparkles,
   Target,
@@ -168,6 +169,122 @@ const faqs = [
   }
 ];
 
+
+function AutoSlideshow({ images, className = "", imageClassName = "h-full w-full object-cover", interval = 4500 }) {
+  const [activeIndex, setActiveIndex] = useState(0);
+
+  useEffect(() => {
+    if (!images || images.length < 2) return undefined;
+    const timer = window.setInterval(() => {
+      setActiveIndex((current) => (current + 1) % images.length);
+    }, interval);
+    return () => window.clearInterval(timer);
+  }, [images.length, interval]);
+
+  if (!images || images.length === 0) return null;
+
+  const showPrevious = () =>
+    setActiveIndex((current) => (current - 1 + images.length) % images.length);
+  const showNext = () =>
+    setActiveIndex((current) => (current + 1) % images.length);
+
+  return (
+    <div className={`group relative overflow-hidden ${className}`}>
+      {images.map((item, index) => (
+        <img
+          key={`${item.src}-${index}`}
+          src={`${item.src}?v=3`}
+          alt={item.alt || "MIFEB GLOBAL"}
+          loading={index === 0 ? "eager" : "lazy"}
+          className={`${imageClassName} absolute inset-0 transition-opacity duration-700 ${
+            index === activeIndex ? "opacity-100" : "opacity-0"
+          }`}
+        />
+      ))}
+      {images.length > 1 && (
+        <>
+          <button
+            type="button"
+            onClick={showPrevious}
+            aria-label="Previous slide"
+            className="absolute left-3 top-1/2 z-10 grid h-10 w-10 -translate-y-1/2 place-items-center rounded-full bg-black/45 text-white opacity-100 backdrop-blur transition hover:bg-black/70 sm:opacity-0 sm:group-hover:opacity-100"
+          >
+            <ChevronLeft className="h-5 w-5" />
+          </button>
+          <button
+            type="button"
+            onClick={showNext}
+            aria-label="Next slide"
+            className="absolute right-3 top-1/2 z-10 grid h-10 w-10 -translate-y-1/2 place-items-center rounded-full bg-black/45 text-white opacity-100 backdrop-blur transition hover:bg-black/70 sm:opacity-0 sm:group-hover:opacity-100"
+          >
+            <ChevronRight className="h-5 w-5" />
+          </button>
+          <div className="absolute bottom-3 left-0 right-0 z-10 flex justify-center gap-2">
+            {images.map((item, index) => (
+              <button
+                key={`dot-${index}`}
+                type="button"
+                onClick={() => setActiveIndex(index)}
+                aria-label={`Go to slide ${index + 1}`}
+                aria-current={index === activeIndex ? "true" : undefined}
+                className={`h-2 rounded-full transition-all ${
+                  index === activeIndex ? "w-6 bg-white" : "w-2 bg-white/60 hover:bg-white"
+                }`}
+              />
+            ))}
+          </div>
+        </>
+      )}
+    </div>
+  );
+}
+
+const foundationInitiatives = [
+  {
+    title: "Youth Professional Skills Development and Empowerment",
+    text: "One of our major commitments is sponsoring and supporting professional skills training for young people, particularly those from disadvantaged and underserved backgrounds. Through our professional training initiatives, we seek to provide access to practical, industry-relevant skills in construction, civil engineering, electrical engineering, solar installation, ICT, fashion designing, media production, entrepreneurship, hospitality, furniture production and other technical and vocational fields. By supporting professional training, we aim to bridge the gap between education and employability, reduce youth unemployment, encourage entrepreneurship and create opportunities for sustainable livelihoods. Our vision is to see young people transformed from job seekers into skilled professionals, entrepreneurs, employers and contributors to national development."
+  },
+  {
+    title: "Educational Support and Academic Development",
+    text: "We promote access to education through free educational workshops, seminars, learning opportunities and other initiatives designed to encourage academic excellence, personal development and lifelong learning."
+  },
+  {
+    title: "Sustainable Development Goals (SDGs) Awareness",
+    text: "We organise and support community education and awareness programmes on the United Nations Sustainable Development Goals (SDGs), encouraging individuals and communities to embrace sustainable practices and participate in addressing social, economic and environmental challenges."
+  },
+  {
+    title: "Community Outreach and Humanitarian Support",
+    text: "We extend compassion and support to vulnerable populations through outreach programmes targeting underprivileged individuals, disadvantaged families and less-privileged homes. Our interventions are driven by the belief that everyone deserves dignity, care and an opportunity for a better life."
+  },
+  {
+    title: "Leadership, Mentorship and Personal Development",
+    text: "We encourage positive leadership, responsible citizenship, entrepreneurship and personal growth by creating opportunities for young people to develop their confidence, discover their potential and become agents of positive change."
+  }
+];
+
+const professionalPrograms = [
+  { number: 1, title: "Construction and Building Design Services", kind: "Professional service", duration: "Project-based", registration: "By consultation", training: "By quotation" },
+  { number: 2, title: "Real Estate Development Services", kind: "Professional service", duration: "Project-based", registration: "By consultation", training: "By quotation" },
+  { number: 3, title: "Real Estate and Leadership Development Training", kind: "Professional training", duration: "Confirm with the Foundation", registration: "Contact for details", training: "Contact for details" },
+  { number: 4, title: "MBA Professional Training", kind: "Professional training", duration: "Confirm with the Foundation", registration: "Contact for details", training: "Contact for details" },
+  { number: 5, title: "Workplace Staff Training", kind: "Professional training", duration: "By arrangement", registration: "By consultation", training: "By consultation" },
+  { number: 6, title: "Forklift Driving and Operation Department", kind: "Technical department", duration: "1 month", registration: "₦15,000", training: "₦250,000" },
+  { number: 7, title: "Civil Engineering and Architecture Department", kind: "Technical department", duration: "6 months", registration: "₦15,000", training: "₦350,000" },
+  { number: 8, title: "Solar Installation and Electrical Engineering Department", kind: "Technical department", duration: "6 months", registration: "₦15,000", training: "₦350,000" },
+  { number: 9, title: "Plumbing and Pipe Fittings Department", kind: "Technical department", duration: "6 months", registration: "₦15,000", training: "₦350,000" },
+  { number: 10, title: "Furniture and Carpentry Department", kind: "Technical department", duration: "6 months", registration: "₦15,000", training: "₦350,000" },
+  { number: 11, title: "Media and Videography Department", kind: "Technical department", duration: "6 months", registration: "₦15,000", training: "₦350,000" },
+  { number: 12, title: "Information Communication Technology (ICT) Department", kind: "Technical department", duration: "6 months", registration: "₦15,000", training: "₦350,000" },
+  { number: 13, title: "Fashion Designing and Tailoring Department", kind: "Technical department", duration: "6 months", registration: "₦15,000", training: "₦350,000" },
+  { number: 14, title: "Leather Work (Shoes and Bags) Department", kind: "Technical department", duration: "6 months", registration: "₦15,000", training: "₦350,000" },
+  { number: 15, title: "Catering and Hospitality Department", kind: "Technical department", duration: "6 months", registration: "₦15,000", training: "₦350,000" },
+  { number: 16, title: "Cosmetology and Hairdressing Department", kind: "Technical department", duration: "6 months", registration: "₦15,000", training: "₦350,000" },
+  { number: 17, title: "Vehicle Body Building / Auto Mechanic Department", kind: "Technical department", duration: "6 months", registration: "₦15,000", training: "₦350,000" },
+  { number: 18, title: "Welding and Fabrication Department", kind: "Technical department", duration: "6 months", registration: "₦15,000", training: "₦350,000" },
+  { number: 19, title: "GSM Repair Department", kind: "Technical department", duration: "Confirm with the Foundation", registration: "Confirm with the Foundation", training: "Confirm with the Foundation" }
+];
+
+
 function App() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [activeFaq, setActiveFaq] = useState(0);
@@ -221,7 +338,7 @@ function App() {
       <div className="bg-forest text-white/80 text-xs">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-2.5 sm:px-8">
           <span className="tracking-[.16em] uppercase">
-            Construction. Real Estate Development. Professional Training.
+            Construction. Real Estate. Professional Training. Youth Empowerment.
           </span>
 
           <span className="hidden items-center gap-2 sm:flex">
@@ -258,13 +375,13 @@ function App() {
           </button>
 
           <div className="hidden items-center gap-8 md:flex">
-            {["home", "about", "projects", "offerings", "process", "faq"].map((item) => (
+            {["home", "about", "projects", "trainings", "foundation", "offerings", "process", "faq"].map((item) => (
               <button
                 key={item}
                 onClick={() => goTo(item)}
                 className="nav-link"
               >
-                {item === "faq" ? "FAQs" : item === "projects" ? "Projects" : item}
+                {item === "faq" ? "FAQs" : item === "projects" ? "Projects" : item === "trainings" ? "Trainings" : item === "foundation" ? "Foundation" : item}
               </button>
             ))}
 
@@ -288,14 +405,14 @@ function App() {
 
         {mobileOpen && (
           <div className="max-h-[calc(100vh-88px)] overflow-y-auto border-t border-black/5 bg-cream px-5 py-4 shadow-lg md:hidden">
-            {["home", "about", "projects", "offerings", "process", "faq", "contact"].map(
+            {["home", "about", "projects", "trainings", "foundation", "offerings", "process", "faq", "contact"].map(
               (item) => (
                 <button
                   key={item}
                   onClick={() => goTo(item)}
                   className="block w-full border-b border-black/5 py-3 text-left text-sm font-semibold capitalize text-forest"
                 >
-                  {item === "faq" ? "FAQs" : item === "projects" ? "Projects" : item}
+                  {item === "faq" ? "FAQs" : item === "projects" ? "Projects" : item === "trainings" ? "Professional Trainings" : item === "foundation" ? "Michael Kevin Foundation" : item}
                 </button>
               )
             )}
@@ -374,15 +491,12 @@ function App() {
 <div className="relative mx-auto w-full max-w-[31rem]">
   <div className="relative min-h-[620px] overflow-hidden rounded-[2rem] border border-white/10 bg-navy-light shadow-2xl sm:min-h-[680px]">
 
+    {/* Static CEO image */}
     <img
       src="/images/kevin2.jpg"
-      alt="Engr. Michael Kevin Ifebuche, CEO of MIFEB GLOBAL"
+      alt="Engr. Michael Kevin Ifebuche"
       className="absolute inset-0 h-full w-full object-cover object-center"
-      loading="eager"
     />
-
-    {/* Dark gradient overlay */}
-    <div className="absolute inset-0 bg-gradient-to-t from-forest via-forest/85 to-transparent" />
 
     {/* Border overlay */}
     <div className="absolute inset-0 rounded-[2rem] ring-1 ring-inset ring-white/10" />
@@ -437,16 +551,6 @@ function App() {
       </p>
 
     </div>
-  </div>
-
-  {/* Floating message card */}
-  <div className="absolute -bottom-5 -left-3 z-20 rounded-2xl bg-white px-5 py-4 text-forest shadow-soft sm:-left-6">
-    <p className="text-[10px] font-extrabold uppercase tracking-[.2em] text-muted">
-      One clear direction
-    </p>
-    <p className="mt-1 font-display text-lg font-extrabold">
-      Growth with purpose.
-    </p>
   </div>
 </div>
 </div>
@@ -554,23 +658,20 @@ function App() {
               </p>
             </div>
 
-            <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-              {projectGallery.map((item) => (
-                <figure key={item.image} className="group overflow-hidden rounded-2xl bg-white shadow-sm">
-                  <div className="aspect-[4/3] overflow-hidden bg-[#E8EAF0]">
-                    <img
-                      src={`${item.image}?v=2`}
-                      alt={item.title}
-                      loading="lazy"
-                      className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
-                    />
-                  </div>
-                  <figcaption className="p-5">
-                    <span className="text-[10px] font-extrabold uppercase tracking-[.16em] text-gold-dark">{item.type}</span>
-                    <h3 className="mt-2 font-display text-base font-extrabold text-forest">{item.title}</h3>
-                  </figcaption>
-                </figure>
-              ))}
+            <div className="mt-12 grid gap-8 lg:grid-cols-[1.25fr_.75fr] lg:items-center">
+              <AutoSlideshow
+                images={projectGallery.map((item) => ({ src: item.image, alt: item.title }))}
+                className="aspect-[4/3] rounded-[1.7rem] bg-[#E8EAF0] shadow-lg"
+                imageClassName="h-full w-full object-cover"
+                interval={4200}
+              />
+              <div className="rounded-[1.7rem] bg-white p-7 shadow-sm sm:p-9">
+                <p className="eyebrow">PROJECT HIGHLIGHTS</p>
+                <h3 className="mt-4 font-display text-2xl font-extrabold text-forest">Ideas, design and construction in progress.</h3>
+                <p className="mt-4 text-sm leading-7 text-muted">
+                  Browse selected building concepts, architectural visuals and construction activities featured in the MIFEB GLOBAL portfolio. Use the arrows or slide indicators to move through the images, or let the slideshow play automatically.
+                </p>
+              </div>
             </div>
           </div>
         </section>
@@ -590,12 +691,213 @@ function App() {
                 skills gained.
               </p>
             </div>
-            <div className="mt-12 grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-5">
-              {graduateGallery.map((item) => (
-                <div key={item.image} className="overflow-hidden rounded-2xl bg-[#F1F2F6] p-3">
-                  <img src={`${item.image}?v=2`} alt={item.alt} loading="lazy" className="h-64 w-full rounded-xl object-cover object-top" />
-                </div>
+            <div className="mt-12">
+              <AutoSlideshow
+                images={graduateGallery.map((item) => ({ src: item.image, alt: item.alt }))}
+                className="mx-auto aspect-[16/9] max-w-5xl rounded-[1.7rem] bg-[#F1F2F6] shadow-lg sm:aspect-[2/1]"
+                imageClassName="h-full w-full object-contain bg-[#F1F2F6]"
+                interval={4000}
+              />
+            </div>
+          </div>
+        </section>
+
+        {/* Professional trainings and services */}
+        <section
+          id="trainings"
+          className="scroll-mt-24 bg-[#F4F1E9] px-5 py-24 sm:px-8 lg:py-28"
+        >
+          <div className="mx-auto max-w-7xl">
+            <div className="relative overflow-hidden rounded-[2rem] bg-forest px-7 py-10 text-white shadow-xl sm:px-10 sm:py-12 lg:px-14">
+              <div className="absolute -right-16 -top-24 h-72 w-72 rounded-full border border-white/10" />
+              <div className="absolute -right-5 -top-12 h-52 w-52 rounded-full border border-gold/25" />
+              <div className="relative max-w-3xl">
+                <span className="inline-flex items-center rounded-full border border-gold/40 bg-gold/10 px-4 py-2 text-[10px] font-extrabold uppercase tracking-[.2em] text-lime">
+                  Skills • Professional Growth • Project Services
+                </span>
+                <h2 className="mt-5 font-display text-3xl font-extrabold leading-tight tracking-[-.04em] sm:text-4xl lg:text-5xl">
+                  PROFESSIONAL TRAININGS <span className="text-lime">& SERVICES</span>
+                </h2>
+                <p className="mt-5 max-w-2xl text-sm leading-7 text-white/75 sm:text-base">
+                  Build practical skills, advance your career and access professional services through MIFEB GLOBAL. Explore our programmes and technical departments below.
+                </p>
+                <p className="mt-5 inline-flex items-center gap-2 text-xs font-bold text-lime sm:text-sm">
+                  <span className="h-2 w-2 rounded-full bg-lime" />
+                  We offer internationally recognized certifications.
+                </p>
+              </div>
+            </div>
+
+            <div className="mt-12 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+              <div>
+                <p className="eyebrow">EXPLORE OUR PROGRAMMES</p>
+                <h3 className="mt-3 font-display text-2xl font-extrabold text-forest sm:text-3xl">Find the right path for your goals.</h3>
+              </div>
+              <p className="max-w-xl text-xs leading-6 text-muted">
+                Select a programme to enquire about admission, fees, training schedules and requirements.
+              </p>
+            </div>
+
+            <div className="mt-8 grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
+              {professionalPrograms.map((program) => (
+                <article
+                  key={program.number}
+                  className="group relative flex flex-col overflow-hidden rounded-[1.4rem] border border-forest/10 bg-white p-6 shadow-[0_8px_30px_rgba(20,50,40,0.06)] transition duration-300 hover:-translate-y-1 hover:border-gold/60 hover:shadow-[0_18px_40px_rgba(20,50,40,0.12)]"
+                >
+                  <div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-forest via-gold to-lime" />
+                  <div className="flex items-center justify-between gap-3">
+                    <span className="font-display text-3xl font-extrabold tracking-tight text-gold-dark">{String(program.number).padStart(2, "0")}</span>
+                    <span className="rounded-full bg-[#EAF0EB] px-3 py-1.5 text-[9px] font-extrabold uppercase tracking-[.12em] text-forest">{program.kind}</span>
+                  </div>
+                  <h4 className="mt-5 min-h-[3.5rem] font-display text-lg font-extrabold leading-snug text-forest">{program.title}</h4>
+                  <div className="mt-6 space-y-3 rounded-xl bg-[#F7F8F5] p-4 text-xs">
+                    <div className="flex items-center justify-between gap-3">
+                      <span className="text-muted">Duration</span>
+                      <strong className="text-right text-forest">{program.duration}</strong>
+                    </div>
+                    <div className="h-px bg-forest/10" />
+                    <div className="flex items-center justify-between gap-3">
+                      <span className="text-muted">Registration fee</span>
+                      <strong className="text-right text-forest">{program.registration}</strong>
+                    </div>
+                    <div className="h-px bg-forest/10" />
+                    <div className="flex items-center justify-between gap-3">
+                      <span className="text-muted">Training fee</span>
+                      <strong className="text-right text-forest">{program.training}</strong>
+                    </div>
+                  </div>
+                  <button
+                    onClick={() => { setSelectedService(program.title); goTo("contact"); }}
+                    className="mt-6 inline-flex items-center justify-between gap-2 border-t border-forest/10 pt-4 text-left text-xs font-extrabold uppercase tracking-wide text-forest transition hover:text-gold-dark"
+                  >
+                    Enquire about programme <ArrowUpRight className="h-4 w-4 shrink-0 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" />
+                  </button>
+                </article>
               ))}
+            </div>
+
+            <div className="mt-9 grid gap-4 rounded-2xl border border-gold/30 bg-white p-6 shadow-sm sm:grid-cols-3 sm:p-7">
+              <div>
+                <p className="text-[10px] font-extrabold uppercase tracking-[.16em] text-gold-dark">Forklift • No. 06</p>
+                <p className="mt-2 text-sm font-bold text-forest">1 month</p>
+                <p className="mt-1 text-xs text-muted">₦15,000 registration · ₦250,000 training</p>
+              </div>
+              <div className="border-y border-forest/10 py-4 sm:border-x sm:border-y-0 sm:px-6 sm:py-0">
+                <p className="text-[10px] font-extrabold uppercase tracking-[.16em] text-gold-dark">Departments • Nos. 07–18</p>
+                <p className="mt-2 text-sm font-bold text-forest">6 months</p>
+                <p className="mt-1 text-xs text-muted">₦15,000 registration · ₦350,000 training</p>
+              </div>
+              <div>
+                <p className="text-[10px] font-extrabold uppercase tracking-[.16em] text-gold-dark">GSM Repair • No. 19</p>
+                <p className="mt-2 text-sm font-bold text-forest">Details on request</p>
+                <p className="mt-1 text-xs text-muted">Please confirm duration and fees with the Foundation.</p>
+              </div>
+            </div>
+            <p className="mt-5 text-xs leading-6 text-muted">
+              Fees and durations for programmes 1–5 were not specified in the supplied details. Please contact MIFEB GLOBAL for confirmation. Programme schedules, certification arrangements and admission requirements should also be confirmed before registration.
+            </p>
+          </div>
+        </section>
+
+        {/* Michael Kevin Foundation */}
+        <section
+          id="foundation"
+          className="scroll-mt-24 bg-forest px-5 py-24 text-white sm:px-8 lg:py-28"
+        >
+          <div className="mx-auto max-w-7xl">
+            <div className="mb-12">
+              <figure className="mx-auto max-w-5xl overflow-hidden rounded-[1.7rem] border border-white/15 bg-white/5 shadow-2xl">
+                <img
+                  src="/images/mifeb/michael-kevin-foundation-community.jpg"
+                  alt="The Michael Kevin Foundation team engaging with school children during a community education outreach"
+                  className="block aspect-[16/9] w-full object-cover object-center sm:aspect-[2/1]"
+                  loading="lazy"
+                />
+              </figure>
+              <p className="mt-3 text-center text-xs tracking-wide text-white/55">
+                Empowering young people through education, skills development and community outreach
+              </p>
+            </div>
+            <div className="grid gap-12 lg:grid-cols-[.8fr_1.2fr]">
+              <div>
+                <p className="eyebrow text-lime">THE MICHAEL KEVIN FOUNDATION</p>
+                <h2 className="mt-5 font-display text-4xl font-extrabold leading-tight tracking-[-.05em] sm:text-5xl">
+                  Empowering <span className="text-lime">Creative Leaders.</span>
+                </h2>
+                <p className="mt-6 text-sm leading-7 text-white/70">
+                  A grassroots, Christian-based, non-governmental organisation committed to empowering young people, supporting education, promoting human development and transforming underserved communities through sustainable initiatives.
+                </p>
+                <div className="mt-8 rounded-2xl border border-white/15 bg-white/[.06] p-6">
+                  <p className="text-xs font-extrabold uppercase tracking-[.18em] text-lime">Our vision</p>
+                  <p className="mt-3 text-sm leading-7 text-white/80">
+                    To empower a generation of educated, skilled, innovative and responsible individuals who contribute meaningfully to sustainable community and national development.
+                  </p>
+                  <p className="mt-6 text-xs font-extrabold uppercase tracking-[.18em] text-lime">Our mission</p>
+                  <p className="mt-3 text-sm leading-7 text-white/80">
+                    To empower young people and underserved communities through education, professional skills development, leadership training, humanitarian outreach and sustainable development initiatives.
+                  </p>
+                </div>
+                <div className="mt-8">
+                  <p className="text-xs font-extrabold uppercase tracking-[.18em] text-lime">Founder / President</p>
+                  <h3 className="mt-2 font-display text-xl font-extrabold">Engr. Michael Kevin Ifebuche</h3>
+                  <p className="mt-1 text-xs text-white/60">The Michael Kevin Foundation</p>
+                </div>
+              </div>
+
+              <div>
+                <p className="text-xs font-extrabold uppercase tracking-[.18em] text-lime">About the Foundation</p>
+                <p className="mt-4 text-sm leading-7 text-white/75">
+                  Founded on the principles of compassion, service, integrity and equal opportunity, the Foundation believes that every young person deserves access to quality education, practical skills, mentorship and opportunities that can help them achieve their full potential.
+                </p>
+                <h3 className="mt-10 font-display text-2xl font-extrabold">Our core initiatives</h3>
+                <div className="mt-6 space-y-4">
+                  {foundationInitiatives.map((initiative, index) => (
+                    <article key={initiative.title} className="rounded-2xl border border-white/10 bg-white/[.05] p-5">
+                      <div className="flex gap-4">
+                        <span className="font-display text-xl font-extrabold text-lime">{String(index + 1).padStart(2, "0")}</span>
+                        <div>
+                          <h4 className="font-display text-base font-extrabold">{initiative.title}</h4>
+                          <p className="mt-2 text-xs leading-6 text-white/65">{initiative.text}</p>
+                        </div>
+                      </div>
+                    </article>
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            <div className="mt-16 grid gap-8 border-t border-white/15 pt-12 lg:grid-cols-2">
+              <div>
+                <p className="text-xs font-extrabold uppercase tracking-[.18em] text-lime">Our commitment to professional skills sponsorship</p>
+                <p className="mt-4 text-sm leading-7 text-white/70">
+                  The Michael Kevin Foundation recognises that talent is everywhere, but opportunities are not always accessible to everyone. Many young people possess the desire and ability to succeed but lack the financial resources to acquire professional and technical skills. To address this challenge, the Foundation is committed to sponsoring, facilitating and supporting professional skills training for deserving youths. Through partnerships with training institutions, corporate organisations, philanthropists and development agencies, we seek to make quality vocational and professional training more accessible.
+                </p>
+                <p className="mt-4 text-sm leading-7 text-white/70">
+                  We welcome individuals and organisations willing to sponsor trainees, provide training equipment, offer scholarships, facilitate internships, support practical learning and create employment opportunities for our beneficiaries. We believe that investing in skills development is investing in the future of our communities.
+                </p>
+              </div>
+              <div>
+                <p className="text-xs font-extrabold uppercase tracking-[.18em] text-lime">Partnership and support</p>
+                <p className="mt-4 text-sm leading-7 text-white/70">
+                  Transforming communities requires collective responsibility. We recognise that sustainable impact cannot be achieved in isolation. The Michael Kevin Foundation therefore invites corporate organisations and private companies, international development organisations and NGOs, government agencies and public institutions, philanthropists and charitable individuals, educational and professional training institutions, faith-based organisations and community leaders, and local and international development partners.
+                </p>
+                <p className="mt-4 text-sm leading-7 text-white/70">
+                  We welcome financial sponsorships, scholarship opportunities, technical support, training materials, equipment donations, institutional collaborations, mentorship programmes and other forms of strategic partnerships. Your support can help a young person acquire a valuable skill, secure employment, establish a business and become a source of positive change within their community.
+                </p>
+              </div>
+            </div>
+
+            <div className="mt-12 rounded-[1.7rem] bg-lime p-7 text-forest sm:p-10">
+              <p className="text-xs font-extrabold uppercase tracking-[.18em] text-forest/60">Join us in creating lasting impact</p>
+              <h3 className="mt-3 max-w-3xl font-display text-3xl font-extrabold tracking-[-.04em] sm:text-4xl">
+                One individual. One skill. One community at a time.
+              </h3>
+              <p className="mt-4 max-w-3xl text-sm leading-7 text-forest/75">
+                Changing one life can positively influence an entire family, community and generation. Partner with us, support our initiatives, sponsor a young person or participate in our empowerment programmes. Together, we can create opportunities, restore hope and build a more sustainable future.
+              </p>
+              <button onClick={() => { setSelectedService("Michael Kevin Foundation partnership and sponsorship"); goTo("contact"); }} className="mt-6 rounded-full bg-forest px-6 py-3 text-sm font-extrabold text-white transition hover:bg-forest2">
+                Partner with the Foundation <ArrowUpRight className="ml-2 inline h-4 w-4" />
+              </button>
             </div>
           </div>
         </section>
@@ -703,6 +1005,38 @@ function App() {
                   </article>
                 );
               })}
+            </div>
+
+            <div className="mt-16 border-t border-black/10 pt-10">
+              <div className="max-w-3xl">
+                <p className="eyebrow">PROFESSIONAL TRAININGS AND SERVICES</p>
+                <h3 className="mt-4 font-display text-2xl font-extrabold tracking-[-.04em] text-forest sm:text-3xl">
+                  More ways to build, learn and grow.
+                </h3>
+                <p className="mt-3 text-sm leading-7 text-muted">
+                  Explore these additional services and programmes offered by MIFEB GLOBAL.
+                </p>
+              </div>
+              <div className="mt-7 grid gap-4 sm:grid-cols-2 xl:grid-cols-5">
+                {[
+                  "Construction and Building Design Services",
+                  "Real Estate Development Services",
+                  "Real Estate and Leadership Development Training",
+                  "MBA Professional Training",
+                  "Workplace Staff Training"
+                ].map((title, index) => (
+                  <button
+                    key={title}
+                    type="button"
+                    onClick={() => { setSelectedService(title); goTo("contact"); }}
+                    className="group flex min-h-44 flex-col rounded-2xl border border-black/[.07] bg-white p-5 text-left shadow-sm transition hover:-translate-y-1 hover:shadow-soft"
+                  >
+                    <span className="font-display text-2xl font-extrabold text-gold-dark">{String(index + 1).padStart(2, "0")}</span>
+                    <span className="mt-5 text-sm font-extrabold leading-6 text-forest">{title}</span>
+                    <span className="mt-auto pt-4 text-xs font-bold text-gold-dark">Enquire now <ArrowUpRight className="ml-1 inline h-3.5 w-3.5 transition group-hover:translate-x-1" /></span>
+                  </button>
+                ))}
+              </div>
             </div>
           </div>
         </section>
@@ -1106,7 +1440,10 @@ function App() {
                   {offerings.map((item) => (
                     <option key={item.id}>{item.title}</option>
                   ))}
-
+                  {professionalPrograms.map((program) => (
+                    <option key={`program-${program.number}`}>{program.title}</option>
+                  ))}
+                  <option>Michael Kevin Foundation partnership and sponsorship</option>
                   <option>General enquiry</option>
                 </select>
               </label>
@@ -1240,13 +1577,13 @@ function App() {
               </p>
 
               <div className="mt-5 space-y-3 text-sm text-white/65">
-                {["about", "projects", "team", "offerings", "process", "faq"].map((x) => (
+                {["about", "projects", "trainings", "foundation", "offerings", "process", "faq"].map((x) => (
                   <button
                     key={x}
                     onClick={() => goTo(x)}
                     className="block capitalize transition hover:text-white"
                   >
-                    {x === "faq" ? "FAQs" : x === "projects" ? "Projects" : x}
+                    {x === "faq" ? "FAQs" : x === "projects" ? "Projects" : x === "trainings" ? "Professional Trainings" : x === "foundation" ? "Michael Kevin Foundation" : x}
                   </button>
                 ))}
               </div>
@@ -1274,7 +1611,7 @@ function App() {
 
         <div className="mx-auto mt-12 flex max-w-7xl flex-col justify-between gap-3 border-t border-white/10 pt-6 text-xs text-white/40 sm:flex-row">
           <span>
-            © {new Date().getFullYear()} MIFEB GLOBAL. All rights reserved.
+            © {new Date().getFullYear()} MIFEB GLOBAL & The Michael Kevin Foundation. All rights reserved.
           </span>
 
           <span>Empowering Creative Leaders</span>
