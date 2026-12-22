@@ -315,19 +315,34 @@ function App() {
     event.preventDefault();
 
     const form = new FormData(event.currentTarget);
-    const name = form.get("name");
-    const email = form.get("email");
+    const fields = [
+      ["Applicant Full name", "applicantName"],
+      ["Applicant Phone no", "applicantPhone"],
+      ["Email", "email"],
+      ["Gender", "gender"],
+      ["Date of birth", "dateOfBirth"],
+      ["Home Address", "homeAddress"],
+      ["State of Residence", "state"],
+      ["Country of Residence", "country"],
+      ["Parents/Guardians Name", "guardianName"],
+      ["Parents/Guardians Phone number", "guardianPhone"],
+      ["How did you hear about us?", "heardAboutUs"],
+      ["Referral Name & Phone no", "referralDetails"],
+      ["I am interested in", "service"],
+      ["Tell us a little about what you need", "message"],
+    ];
+
+    const details = fields
+      .map(([label, key]) => `${label}: ${form.get(key) || "Not provided"}`)
+      .join("\n");
+
     const service = form.get("service");
-    const message = form.get("message");
-
-    const subject = encodeURIComponent(`Website enquiry: ${service}`);
-
+    const subject = encodeURIComponent(`Registration & Booking: ${service}`);
     const body = encodeURIComponent(
-      `Name: ${name}\nEmail: ${email}\nInterested in: ${service}\n\nMessage:\n${message}`
+      `REGISTRATION & BOOKING FORM\n\n${details}`
     );
 
     window.location.href = `mailto:mifebglobal@gmail.com?subject=${subject}&body=${body}`;
-
     setSubmitted(true);
   };
 
@@ -493,7 +508,7 @@ function App() {
 
     {/* Static CEO image */}
     <img
-      src="/images/kevin2.jpg"
+      src="/images/kevin2.jpeg"
       alt="Engr. Michael Kevin Ifebuche"
       className="absolute inset-0 h-full w-full object-cover object-center"
     />
@@ -1386,55 +1401,109 @@ function App() {
               </div>
             </div>
 
-            {/* Enquiry form */}
+            {/* Registration & booking form */}
             <form
               onSubmit={submitEnquiry}
               className="rounded-[1.7rem] bg-white p-7 shadow-soft sm:p-9"
             >
-              <div className="mb-8 flex items-center justify-between">
+              <div className="mb-8 flex items-center justify-between gap-4">
                 <div>
-                  <p className="eyebrow">ENQUIRY FORM</p>
-
+                  <p className="eyebrow">REGISTRATION & BOOKING FORM</p>
                   <h3 className="mt-2 font-display text-2xl font-extrabold tracking-[-.04em]">
-                    How can we help?
+                    Complete your application
                   </h3>
+                  <p className="mt-2 text-sm leading-6 text-muted">
+                    Fill in your details and select the programme or service you are interested in.
+                  </p>
                 </div>
-
-                <span className="grid h-12 w-12 place-items-center rounded-2xl bg-[#F6EEDC] text-forest">
+                <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-[#F6EEDC] text-forest">
                   <Send className="h-5 w-5" />
                 </span>
               </div>
 
               <div className="grid gap-5 sm:grid-cols-2">
                 <label className="field-label">
-                  Full name
-                  <input
-                    name="name"
-                    required
-                    placeholder="Your name"
-                    className="field-input"
-                  />
+                  Applicant Full name
+                  <input name="applicantName" type="text" required autoComplete="name" placeholder="Enter your full name" className="field-input" />
                 </label>
 
                 <label className="field-label">
-                  Email address
-                  <input
-                    name="email"
-                    type="email"
-                    required
-                    placeholder="you@example.com"
-                    className="field-input"
-                  />
+                  Applicant Phone no
+                  <input name="applicantPhone" type="tel" required autoComplete="tel" placeholder="e.g. 08012345678" className="field-input" />
+                </label>
+
+                <label className="field-label">
+                  Email
+                  <input name="email" type="email" required autoComplete="email" placeholder="you@example.com" className="field-input" />
+                </label>
+
+                <label className="field-label">
+                  Gender
+                  <select name="gender" required defaultValue="" className="field-input">
+                    <option value="" disabled>Select gender</option>
+                    <option value="Male">Male</option>
+                    <option value="Female">Female</option>
+                    <option value="Prefer not to say">Prefer not to say</option>
+                  </select>
+                </label>
+
+                <label className="field-label">
+                  Date of birth
+                  <input name="dateOfBirth" type="date" required autoComplete="bday" className="field-input" />
+                </label>
+
+                <label className="field-label">
+                  State of Residence
+                  <input name="state" type="text" required placeholder="Enter your state" autoComplete="address-level1" className="field-input" />
+                </label>
+
+                <label className="field-label sm:col-span-2">
+                  Home Address
+                  <textarea name="homeAddress" required rows="2" autoComplete="street-address" placeholder="Enter your residential address" className="field-input resize-y"></textarea>
+                </label>
+
+                <label className="field-label">
+                  Country of Residence
+                  <input name="country" type="text" required defaultValue="Nigeria" autoComplete="country-name" placeholder="Enter your country" className="field-input" />
+                </label>
+
+                <label className="field-label">
+                  Parents/Guardians Name
+                  <input name="guardianName" type="text" placeholder="Enter parent/guardian name (if applicable)" className="field-input" />
+                </label>
+
+                <label className="field-label">
+                  Parents/Guardians Phone number
+                  <input name="guardianPhone" type="tel" placeholder="Enter parent/guardian phone (if applicable)" className="field-input" />
+                </label>
+
+                <label className="field-label">
+                  How did you hear about us?
+                  <select name="heardAboutUs" required defaultValue="" className="field-input">
+                    <option value="" disabled>Select an option</option>
+                    <option>Social media</option>
+                    <option>Google / Internet search</option>
+                    <option>Friend or family</option>
+                    <option>Referral</option>
+                    <option>Event / Seminar</option>
+                    <option>Flyer / Advertisement</option>
+                    <option>Other</option>
+                  </select>
+                </label>
+
+                <label className="field-label sm:col-span-2">
+                  Referral Name & Phone no
+                  <input name="referralDetails" type="text" placeholder="Enter referrer's name and phone number (if applicable)" className="field-input" />
                 </label>
               </div>
 
               <label className="field-label mt-5">
                 I am interested in
-
                 <select
                   name="service"
                   value={selectedService}
                   onChange={(e) => setSelectedService(e.target.value)}
+                  required
                   className="field-input"
                 >
                   {offerings.map((item) => (
@@ -1450,35 +1519,25 @@ function App() {
 
               <label className="field-label mt-5">
                 Tell us a little about what you need
-
-                <textarea
-                  name="message"
-                  required
-                  rows="4"
-                  placeholder="Share your goals, questions or project requirements..."
-                  className="field-input resize-y"
-                ></textarea>
+                <textarea name="message" required rows="4" placeholder="Share your goals, questions or project requirements..." className="field-input resize-y"></textarea>
               </label>
 
-              <button
-                type="submit"
-                className="mt-6 flex w-full items-center justify-center rounded-full bg-forest px-6 py-4 text-sm font-extrabold text-white transition hover:bg-forest2"
-              >
-                Send enquiry
+              <button type="submit" className="mt-6 flex w-full items-center justify-center rounded-full bg-forest px-6 py-4 text-sm font-extrabold text-white transition hover:bg-forest2">
+                Submit registration
                 <ArrowRight className="ml-2 h-4 w-4" />
               </button>
 
               {submitted && (
                 <p className="mt-4 text-xs leading-5 text-gold-dark">
-                  Your email application should open with the enquiry details.
-                  If it does not, contact MIFEB GLOBAL directly using the
-                  contact details provided.
+                  Your email application should open with your registration details.
+                  Please send the email to complete your submission. If it does not
+                  open, contact MIFEB GLOBAL directly.
                 </p>
               )}
 
               <p className="mt-4 text-center text-[11px] leading-5 text-muted">
-                Your details are used to respond to this enquiry. Do not
-                include confidential financial or personal information.
+                Your information will be used to process your registration or booking
+                and respond to your enquiry. Please provide accurate details.
               </p>
             </form>
           </div>
